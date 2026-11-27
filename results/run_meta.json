@@ -1,0 +1,108 @@
+{
+ "commit": "unknown",
+ "machine": "macOS-27.2-arm64-arm-64bit-Mach-O",
+ "cpu": "Apple M4",
+ "python": "3.14.3",
+ "numpy": "2.5.4",
+ "g": 9.81,
+ "reach_m": 2.0,
+ "hero_deg": 120.0,
+ "spread_deg": 0.0001,
+ "dt_pair": 2.604166666666667e-05,
+ "dt_check": 1.3020833333333334e-05,
+ "fan_dt": {
+  "n1": 0.00010416666666666667,
+  "n2": 0.00010416666666666667,
+  "n3": 0.00010416666666666667,
+  "n5": 0.00010416666666666667,
+  "n8": 0.00010416666666666667,
+  "n13": 5.208333333333334e-05,
+  "n21": 5.208333333333334e-05,
+  "n34": 5.208333333333334e-05,
+  "eq6": 0.00010416666666666667,
+  "fib6d": 5.208333333333334e-05,
+  "fib6u": 5.208333333333334e-05
+ },
+ "film_files": {
+  "fan_n1.u16": {
+   "sha256": "8099956b3f1ed1a08738a0dff90d93a8c6446329b809dd5f443daceab96c9989",
+   "bytes": 72020000,
+   "n": 1,
+   "P": 10000,
+   "frames": 3601
+  },
+  "fan_n2.u16": {
+   "sha256": "8fba7fe8a77838d6ab105115ce92186aaf2b3a5ff5967e67579ec8bedd025fb7",
+   "bytes": 48040000,
+   "n": 2,
+   "P": 10000,
+   "frames": 1201
+  },
+  "fan_n3.u16": {
+   "sha256": "2cd4ee6e6dc26d59567bd0bd8ebe7de058ca2f076c2c8476509b56b370cf752b",
+   "bytes": 50460000,
+   "n": 3,
+   "P": 10000,
+   "frames": 841
+  },
+  "fan_n5.u16": {
+   "sha256": "e954a0c96a31c58ceb8f2a172332f0c44baae2c9d17eea031951c64a4b726ced",
+   "bytes": 72100000,
+   "n": 5,
+   "P": 10000,
+   "frames": 721
+  },
+  "fan_n8.u16": {
+   "sha256": "b551b339719540f32bcdf61a01b2e3af2065dfa34f17f99046ccb51178b12f00",
+   "bytes": 115360000,
+   "n": 8,
+   "P": 10000,
+   "frames": 721
+  },
+  "fan_n13.u16": {
+   "sha256": "b6efe1296f5d49cbdfe5dea36213dcbec8718b38c3d1475dc25148d024d4a8d5",
+   "bytes": 156260000,
+   "n": 13,
+   "P": 10000,
+   "frames": 601
+  },
+  "fan_n21.u16": {
+   "sha256": "be6163002592e3529a87a9b8f62a38810e73e4fb6aa4927d766afdeff69cccd1",
+   "bytes": 252420000,
+   "n": 21,
+   "P": 10000,
+   "frames": 601
+  },
+  "fan_n34.u16": {
+   "sha256": "e667eb5eab0328cf8e7a1c9233217f443fb10caea809042aec324d816750e475",
+   "bytes": 65416000,
+   "n": 34,
+   "P": 2000,
+   "frames": 481
+  },
+  "fan_eq6.u16": {
+   "sha256": "ffe434686fee051c9aba9843f682c636ad9ebe94c14944dfd7bd5ada462c1b34",
+   "bytes": 86520000,
+   "n": 6,
+   "P": 10000,
+   "frames": 721
+  },
+  "fan_fib6d.u16": {
+   "sha256": "cad9ed2fcfbd9bd7e193e1a828615b26f7885f075156baf7bcb2eea514a2bfa4",
+   "bytes": 86520000,
+   "n": 6,
+   "P": 10000,
+   "frames": 721
+  },
+  "fan_fib6u.u16": {
+   "sha256": "07f78f7c58cb6e1b1df7037f0c22c31110c0fd458d231461e57facb78f5d619a",
+   "bytes": 86520000,
+   "n": 6,
+   "P": 10000,
+   "frames": 721
+  }
+ },
+ "nchain_c_sha256": "99906ea5425fcc722b3c53e320dac533068d3289a091480432e6d9d47538e774",
+ "run_py_sha256": "5008d0044a6aacff674bab8cd18ccd0a852e80f27b9db03bd4c0aff2218493a8",
+ "finished": "2026-11-27T20:59:58"
+}

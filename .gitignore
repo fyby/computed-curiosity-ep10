@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+results/cache/
+results/film/
+results/stages/*_partial.json
+nchain/nchain
+pilot/*.f64
+pilot/*.out
+*.tmp

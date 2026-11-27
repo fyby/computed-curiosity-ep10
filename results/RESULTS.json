@@ -1,0 +1,897 @@
+{
+ "episode": "ep10-more-arms",
+ "generated": "2026-11-27T20:59:58",
+ "placeholders": {
+  "N_FAN": {
+   "value": 10000,
+   "source": "fans.n2.P",
+   "unit": ""
+  },
+  "N_FAN_34": {
+   "value": 2000,
+   "source": "fans.n34.P",
+   "unit": ""
+  },
+  "SPREAD_DEG": {
+   "value": 0.0001,
+   "source": "run.py SPREAD",
+   "unit": "deg"
+  },
+  "RELEASE_DEG": {
+   "value": 120.0,
+   "source": "run.py HERO_DEG",
+   "unit": "deg"
+  },
+  "REACH_M": {
+   "value": 2.0,
+   "source": "run.py REACH",
+   "unit": "m"
+  },
+  "SPLIT_CM": {
+   "value": 20.0,
+   "source": "run.py SPLIT_M",
+   "unit": "cm"
+  },
+  "CHAOS_T_1": {
+   "value": null,
+   "source": "fans.n1.split_t",
+   "unit": "s"
+  },
+  "MED_T_1": {
+   "value": NaN,
+   "source": "sweep.n1.stats.median",
+   "unit": "s"
+  },
+  "Q25_T_1": {
+   "value": NaN,
+   "source": "sweep.n1.stats.q25",
+   "unit": "s"
+  },
+  "Q75_T_1": {
+   "value": NaN,
+   "source": "sweep.n1.stats.q75",
+   "unit": "s"
+  },
+  "CHAOS_T_2": {
+   "value": 10.092708333333334,
+   "source": "fans.n2.split_t",
+   "unit": "s"
+  },
+  "MED_T_2": {
+   "value": 9.836276041666668,
+   "source": "sweep.n2.stats.median",
+   "unit": "s"
+  },
+  "Q25_T_2": {
+   "value": 8.500390625000001,
+   "source": "sweep.n2.stats.q25",
+   "unit": "s"
+  },
+  "Q75_T_2": {
+   "value": 12.245520833333334,
+   "source": "sweep.n2.stats.q75",
+   "unit": "s"
+  },
+  "CHAOS_T_3": {
+   "value": 6.635104166666667,
+   "source": "fans.n3.split_t",
+   "unit": "s"
+  },
+  "MED_T_3": {
+   "value": 6.410130208333333,
+   "source": "sweep.n3.stats.median",
+   "unit": "s"
+  },
+  "Q25_T_3": {
+   "value": 5.816640625000001,
+   "source": "sweep.n3.stats.q25",
+   "unit": "s"
+  },
+  "Q75_T_3": {
+   "value": 7.170130208333334,
+   "source": "sweep.n3.stats.q75",
+   "unit": "s"
+  },
+  "CHAOS_T_5": {
+   "value": 4.101041666666667,
+   "source": "fans.n5.split_t",
+   "unit": "s"
+  },
+  "MED_T_5": {
+   "value": 4.290208333333333,
+   "source": "sweep.n5.stats.median",
+   "unit": "s"
+  },
+  "Q25_T_5": {
+   "value": 3.80109375,
+   "source": "sweep.n5.stats.q25",
+   "unit": "s"
+  },
+  "Q75_T_5": {
+   "value": 4.896510416666667,
+   "source": "sweep.n5.stats.q75",
+   "unit": "s"
+  },
+  "CHAOS_T_8": {
+   "value": 3.8215625,
+   "source": "fans.n8.split_t",
+   "unit": "s"
+  },
+  "MED_T_8": {
+   "value": 3.516432291666667,
+   "source": "sweep.n8.stats.median",
+   "unit": "s"
+  },
+  "Q25_T_8": {
+   "value": 3.033932291666667,
+   "source": "sweep.n8.stats.q25",
+   "unit": "s"
+  },
+  "Q75_T_8": {
+   "value": 3.859713541666667,
+   "source": "sweep.n8.stats.q75",
+   "unit": "s"
+  },
+  "CHAOS_T_13": {
+   "value": 2.7211458333333334,
+   "source": "fans.n13.split_t",
+   "unit": "s"
+  },
+  "MED_T_13": {
+   "value": 3.0108593750000003,
+   "source": "sweep.n13.stats.median",
+   "unit": "s"
+  },
+  "Q25_T_13": {
+   "value": 2.6805989583333334,
+   "source": "sweep.n13.stats.q25",
+   "unit": "s"
+  },
+  "Q75_T_13": {
+   "value": 3.416822916666667,
+   "source": "sweep.n13.stats.q75",
+   "unit": "s"
+  },
+  "CHAOS_T_21": {
+   "value": 2.7163020833333333,
+   "source": "fans.n21.split_t",
+   "unit": "s"
+  },
+  "MED_T_21": {
+   "value": 2.678515625,
+   "source": "sweep.n21.stats.median",
+   "unit": "s"
+  },
+  "Q25_T_21": {
+   "value": 2.554010416666667,
+   "source": "sweep.n21.stats.q25",
+   "unit": "s"
+  },
+  "Q75_T_21": {
+   "value": 2.8520052083333334,
+   "source": "sweep.n21.stats.q75",
+   "unit": "s"
+  },
+  "CHAOS_T_34": {
+   "value": 2.4179166666666667,
+   "source": "fans.n34.split_t",
+   "unit": "s"
+  },
+  "MED_T_34": {
+   "value": 2.5983333333333336,
+   "source": "sweep.n34.stats.median",
+   "unit": "s"
+  },
+  "Q25_T_34": {
+   "value": 2.2986458333333335,
+   "source": "sweep.n34.stats.q25",
+   "unit": "s"
+  },
+  "Q75_T_34": {
+   "value": 2.912916666666667,
+   "source": "sweep.n34.stats.q75",
+   "unit": "s"
+  },
+  "FAN1_T": {
+   "value": 40.0,
+   "source": "run.py N1_SAY_T (the 1-arm fan is shown and quoted up to this time)",
+   "unit": "s"
+  },
+  "FAN1_SPREAD_MM": {
+   "value": 0.1923352392623201,
+   "source": "fans.n1.spread_m max over the first N1_SAY_T s",
+   "unit": "mm"
+  },
+  "CHAOS_T_EQ6": {
+   "value": 3.7227083333333337,
+   "source": "fans.eq6.split_t",
+   "unit": "s"
+  },
+  "CHAOS_T_FIB6D": {
+   "value": 3.017447916666667,
+   "source": "fans.fib6d.split_t",
+   "unit": "s"
+  },
+  "CHAOS_T_FIB6U": {
+   "value": 4.043125,
+   "source": "fans.fib6u.split_t",
+   "unit": "s"
+  },
+  "MED_T_EQ6": {
+   "value": 3.857135416666667,
+   "source": "fib.eq6.stats.median",
+   "unit": "s"
+  },
+  "MED_T_FIB6D": {
+   "value": 3.369322916666667,
+   "source": "fib.fib6d.stats.median",
+   "unit": "s"
+  },
+  "MED_T_FIB6U": {
+   "value": 3.578385416666667,
+   "source": "fib.fib6u.stats.median",
+   "unit": "s"
+  },
+  "MED_T_FIB6D_M": {
+   "value": 3.8319270833333334,
+   "source": "fib.fib6d_m.stats.median",
+   "unit": "s"
+  },
+  "MED_T_FIB6U_M": {
+   "value": 3.378697916666667,
+   "source": "fib.fib6u_m.stats.median",
+   "unit": "s"
+  },
+  "MED_T_EQ7": {
+   "value": 3.7712239583333336,
+   "source": "fib.eq7.stats.median",
+   "unit": "s"
+  },
+  "MED_T_FIB7D": {
+   "value": 4.17375,
+   "source": "fib.fib7d.stats.median",
+   "unit": "s"
+  },
+  "MED_T_EQ8": {
+   "value": 3.516432291666667,
+   "source": "fib.eq8.stats.median",
+   "unit": "s"
+  },
+  "MED_T_FIB8D": {
+   "value": 3.7945312500000004,
+   "source": "fib.fib8d.stats.median",
+   "unit": "s"
+  },
+  "FIB6D_LIKE_N": {
+   "value": 9,
+   "source": "first n in sweep with median <= fib.fib6d median",
+   "unit": ""
+  },
+  "FIB6U_LIKE_N": {
+   "value": 8,
+   "source": "first n in sweep with median <= fib.fib6u median",
+   "unit": ""
+  },
+  "SPD_2": {
+   "value": 1.7171841856060608,
+   "source": "slope of dial.n2.median_t over 1e-1..1e-10 deg",
+   "unit": "s"
+  },
+  "GAIN11_2": {
+   "value": 19.01940104166667,
+   "source": "dial.n2.gain_1e1_to_1e12",
+   "unit": "s"
+  },
+  "GAIN12_2": {
+   "value": 21.048177083333336,
+   "source": "dial.n2.median_t[12] - median_t[0] (0.1 deg -> 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T13_2": {
+   "value": 26.221979166666667,
+   "source": "dial.n2.median_t[12] (delta 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T01_2": {
+   "value": 5.173802083333333,
+   "source": "dial.n2.median_t[0] (delta 0.1 deg)",
+   "unit": "s"
+  },
+  "LAMBDA_2": {
+   "value": 1.3697401136134288,
+   "source": "lyap.n2.median",
+   "unit": "1/s"
+  },
+  "TIPV_2": {
+   "value": 9.280198244755725,
+   "source": "whip.n2.tip_speed_max",
+   "unit": "m/s"
+  },
+  "SPD_3": {
+   "value": 0.7693063446969698,
+   "source": "slope of dial.n3.median_t over 1e-1..1e-10 deg",
+   "unit": "s"
+  },
+  "GAIN11_3": {
+   "value": 9.244062500000002,
+   "source": "dial.n3.gain_1e1_to_1e12",
+   "unit": "s"
+  },
+  "GAIN12_3": {
+   "value": 9.797395833333335,
+   "source": "dial.n3.median_t[12] - median_t[0] (0.1 deg -> 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T13_3": {
+   "value": 13.383593750000001,
+   "source": "dial.n3.median_t[12] (delta 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T01_3": {
+   "value": 3.586197916666667,
+   "source": "dial.n3.median_t[0] (delta 0.1 deg)",
+   "unit": "s"
+  },
+  "LAMBDA_3": {
+   "value": 2.593159276855039,
+   "source": "lyap.n3.median",
+   "unit": "1/s"
+  },
+  "TIPV_3": {
+   "value": 10.389947985774254,
+   "source": "whip.n3.tip_speed_max",
+   "unit": "m/s"
+  },
+  "SPD_5": {
+   "value": 0.3994655934343434,
+   "source": "slope of dial.n5.median_t over 1e-1..1e-10 deg",
+   "unit": "s"
+  },
+  "GAIN11_5": {
+   "value": 4.161822916666667,
+   "source": "dial.n5.gain_1e1_to_1e12",
+   "unit": "s"
+  },
+  "GAIN12_5": {
+   "value": 4.412994791666667,
+   "source": "dial.n5.median_t[12] - median_t[0] (0.1 deg -> 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T13_5": {
+   "value": 7.607942708333334,
+   "source": "dial.n5.median_t[12] (delta 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T01_5": {
+   "value": 3.194947916666667,
+   "source": "dial.n5.median_t[0] (delta 0.1 deg)",
+   "unit": "s"
+  },
+  "LAMBDA_5": {
+   "value": 5.413153936999752,
+   "source": "lyap.n5.median",
+   "unit": "1/s"
+  },
+  "TIPV_5": {
+   "value": 12.297184188520148,
+   "source": "whip.n5.tip_speed_max",
+   "unit": "m/s"
+  },
+  "SPD_8": {
+   "value": 0.24038210227272735,
+   "source": "slope of dial.n8.median_t over 1e-1..1e-10 deg",
+   "unit": "s"
+  },
+  "GAIN11_8": {
+   "value": 2.577526041666667,
+   "source": "dial.n8.gain_1e1_to_1e12",
+   "unit": "s"
+  },
+  "GAIN12_8": {
+   "value": 2.5977083333333333,
+   "source": "dial.n8.median_t[12] - median_t[0] (0.1 deg -> 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T13_8": {
+   "value": 5.275234375,
+   "source": "dial.n8.median_t[12] (delta 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T01_8": {
+   "value": 2.677526041666667,
+   "source": "dial.n8.median_t[0] (delta 0.1 deg)",
+   "unit": "s"
+  },
+  "LAMBDA_8": {
+   "value": 10.580960974145817,
+   "source": "lyap.n8.median",
+   "unit": "1/s"
+  },
+  "TIPV_8": {
+   "value": 14.412091170908521,
+   "source": "whip.n8.tip_speed_max",
+   "unit": "m/s"
+  },
+  "SPD_13": {
+   "value": 0.14277477904040406,
+   "source": "slope of dial.n13.median_t over 1e-1..1e-10 deg",
+   "unit": "s"
+  },
+  "GAIN11_13": {
+   "value": 1.516848958333333,
+   "source": "dial.n13.gain_1e1_to_1e12",
+   "unit": "s"
+  },
+  "GAIN12_13": {
+   "value": 1.479921875,
+   "source": "dial.n13.median_t[12] - median_t[0] (0.1 deg -> 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T13_13": {
+   "value": 3.9678906250000003,
+   "source": "dial.n13.median_t[12] (delta 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T01_13": {
+   "value": 2.4879687500000003,
+   "source": "dial.n13.median_t[0] (delta 0.1 deg)",
+   "unit": "s"
+  },
+  "LAMBDA_13": {
+   "value": 19.92340541617701,
+   "source": "lyap.n13.median",
+   "unit": "1/s"
+  },
+  "TIPV_13": {
+   "value": 16.99733235349166,
+   "source": "whip.n13.tip_speed_max",
+   "unit": "m/s"
+  },
+  "SPD_21": {
+   "value": 0.09437878787878784,
+   "source": "slope of dial.n21.median_t over 1e-1..1e-10 deg",
+   "unit": "s"
+  },
+  "GAIN11_21": {
+   "value": 0.8930729166666667,
+   "source": "dial.n21.gain_1e1_to_1e12",
+   "unit": "s"
+  },
+  "GAIN12_21": {
+   "value": 0.851015625,
+   "source": "dial.n21.median_t[12] - median_t[0] (0.1 deg -> 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T13_21": {
+   "value": 3.2624218750000002,
+   "source": "dial.n21.median_t[12] (delta 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T01_21": {
+   "value": 2.41140625,
+   "source": "dial.n21.median_t[0] (delta 0.1 deg)",
+   "unit": "s"
+  },
+  "LAMBDA_21": {
+   "value": 34.13213677412846,
+   "source": "lyap.n21.median",
+   "unit": "1/s"
+  },
+  "TIPV_21": {
+   "value": 19.961187849383727,
+   "source": "whip.n21.tip_speed_max",
+   "unit": "m/s"
+  },
+  "SPD_34": {
+   "value": 0.07043813131313133,
+   "source": "slope of dial.n34.median_t over 1e-1..1e-10 deg",
+   "unit": "s"
+  },
+  "GAIN11_34": {
+   "value": 0.7394531249999998,
+   "source": "dial.n34.gain_1e1_to_1e12",
+   "unit": "s"
+  },
+  "GAIN12_34": {
+   "value": 0.7460416666666667,
+   "source": "dial.n34.median_t[12] - median_t[0] (0.1 deg -> 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T13_34": {
+   "value": 3.1157552083333337,
+   "source": "dial.n34.median_t[12] (delta 1e-13 deg)",
+   "unit": "s"
+  },
+  "DIAL_T01_34": {
+   "value": 2.369713541666667,
+   "source": "dial.n34.median_t[0] (delta 0.1 deg)",
+   "unit": "s"
+  },
+  "LAMBDA_34": {
+   "value": 59.44543793265595,
+   "source": "lyap.n34.median",
+   "unit": "1/s"
+  },
+  "TIPV_34": {
+   "value": 23.247531687677878,
+   "source": "whip.n34.tip_speed_max",
+   "unit": "m/s"
+  },
+  "BURST_DEC_2": {
+   "value": 1.2142378062144306,
+   "source": "burst.n2_d1e-04.max_decades_in_0p2s",
+   "unit": "decades"
+  },
+  "BURST_AT_2": {
+   "value": 6.46,
+   "source": "burst.n2_d1e-04.max_window_start_s",
+   "unit": "s"
+  },
+  "BURST_FREE_2": {
+   "value": 0.04884299758437294,
+   "source": "burst.n2_d1e-04.decades_first_2s",
+   "unit": "decades"
+  },
+  "ONSET_2": {
+   "value": 2.49,
+   "source": "burst.n2_d1e-04.onset_10x_s",
+   "unit": "s"
+  },
+  "BURST_DEC_8": {
+   "value": 1.869300518410342,
+   "source": "burst.n8_d1e-04.max_decades_in_0p2s",
+   "unit": "decades"
+  },
+  "BURST_AT_8": {
+   "value": 7.09,
+   "source": "burst.n8_d1e-04.max_window_start_s",
+   "unit": "s"
+  },
+  "BURST_FREE_8": {
+   "value": 0.4984670605837298,
+   "source": "burst.n8_d1e-04.decades_first_2s",
+   "unit": "decades"
+  },
+  "ONSET_8": {
+   "value": 2.29,
+   "source": "burst.n8_d1e-04.onset_10x_s",
+   "unit": "s"
+  },
+  "BURST_DEC_21": {
+   "value": 3.035196901345641,
+   "source": "burst.n21_d1e-04.max_decades_in_0p2s",
+   "unit": "decades"
+  },
+  "BURST_AT_21": {
+   "value": 2.2800000000000002,
+   "source": "burst.n21_d1e-04.max_window_start_s",
+   "unit": "s"
+  },
+  "BURST_FREE_21": {
+   "value": -0.2530367977427792,
+   "source": "burst.n21_d1e-04.decades_first_2s",
+   "unit": "decades"
+  },
+  "ONSET_21": {
+   "value": 2.18,
+   "source": "burst.n21_d1e-04.onset_10x_s",
+   "unit": "s"
+  },
+  "BURST_DEC_34": {
+   "value": 6.153742373818345,
+   "source": "burst.n34_d1e-04.max_decades_in_0p2s",
+   "unit": "decades"
+  },
+  "BURST_AT_34": {
+   "value": 2.09,
+   "source": "burst.n34_d1e-04.max_window_start_s",
+   "unit": "s"
+  },
+  "BURST_FREE_34": {
+   "value": -0.829523210767042,
+   "source": "burst.n34_d1e-04.decades_first_2s",
+   "unit": "decades"
+  },
+  "ONSET_34": {
+   "value": 2.13,
+   "source": "burst.n34_d1e-04.onset_10x_s",
+   "unit": "s"
+  },
+  "ONSET_MIN_BIG": {
+   "value": 2.13,
+   "source": "min burst onset (10x growth), n >= 13, all deltas",
+   "unit": "s"
+  },
+  "WALL_MIN": {
+   "value": 105.23333333333333,
+   "source": "sum of 'stage ... done' times in run_all*.log",
+   "unit": "min"
+  },
+  "CHAINS_TOTAL": {
+   "value": 115858,
+   "source": "fans + 2 x pairs of sweep (3 runs), dial and fib",
+   "unit": ""
+  },
+  "ROW2_T01": {
+   "value": 5.42265625,
+   "source": "minifans.dial2.groups[0].split_t (hero start, spread 0.1 deg)",
+   "unit": "s"
+  },
+  "ROW21_T01": {
+   "value": 2.4051822916666667,
+   "source": "minifans.dial21.groups[0].split_t (hero start, spread 0.1 deg)",
+   "unit": "s"
+  },
+  "ROW2_T10": {
+   "value": 17.950182291666668,
+   "source": "minifans.dial2 group delta 1e-10 deg split_t (hero start)",
+   "unit": "s"
+  },
+  "ROW21_T10": {
+   "value": 3.0814583333333334,
+   "source": "minifans.dial21 group delta 1e-10 deg split_t (hero start)",
+   "unit": "s"
+  },
+  "GAIN9_2": {
+   "value": 15.30984375,
+   "source": "dial.n2.median_t[9] - [0] (0.1 deg -> 1e-10 deg)",
+   "unit": "s"
+  },
+  "DIAL_T10_2": {
+   "value": 20.483645833333334,
+   "source": "dial.n2.median_t[9] (1e-10 deg)",
+   "unit": "s"
+  },
+  "GAIN9_3": {
+   "value": 7.055546875000001,
+   "source": "dial.n3.median_t[9] - [0] (0.1 deg -> 1e-10 deg)",
+   "unit": "s"
+  },
+  "DIAL_T10_3": {
+   "value": 10.641744791666667,
+   "source": "dial.n3.median_t[9] (1e-10 deg)",
+   "unit": "s"
+  },
+  "GAIN9_5": {
+   "value": 3.535364583333333,
+   "source": "dial.n5.median_t[9] - [0] (0.1 deg -> 1e-10 deg)",
+   "unit": "s"
+  },
+  "DIAL_T10_5": {
+   "value": 6.7303125,
+   "source": "dial.n5.median_t[9] (1e-10 deg)",
+   "unit": "s"
+  },
+  "GAIN9_8": {
+   "value": 2.108802083333334,
+   "source": "dial.n8.median_t[9] - [0] (0.1 deg -> 1e-10 deg)",
+   "unit": "s"
+  },
+  "DIAL_T10_8": {
+   "value": 4.786328125000001,
+   "source": "dial.n8.median_t[9] (1e-10 deg)",
+   "unit": "s"
+  },
+  "GAIN9_13": {
+   "value": 1.3737239583333332,
+   "source": "dial.n13.median_t[9] - [0] (0.1 deg -> 1e-10 deg)",
+   "unit": "s"
+  },
+  "DIAL_T10_13": {
+   "value": 3.8616927083333334,
+   "source": "dial.n13.median_t[9] (1e-10 deg)",
+   "unit": "s"
+  },
+  "GAIN9_21": {
+   "value": 0.8409895833333332,
+   "source": "dial.n21.median_t[9] - [0] (0.1 deg -> 1e-10 deg)",
+   "unit": "s"
+  },
+  "DIAL_T10_21": {
+   "value": 3.2523958333333334,
+   "source": "dial.n21.median_t[9] (1e-10 deg)",
+   "unit": "s"
+  },
+  "GAIN9_34": {
+   "value": 0.6462760416666664,
+   "source": "dial.n34.median_t[9] - [0] (0.1 deg -> 1e-10 deg)",
+   "unit": "s"
+  },
+  "DIAL_T10_34": {
+   "value": 3.0159895833333334,
+   "source": "dial.n34.median_t[9] (1e-10 deg)",
+   "unit": "s"
+  },
+  "DECADES_PER_S_21": {
+   "value": 10.595601220099539,
+   "source": "1 / SPD_21: factors of 10 of precision per extra second, 21 arms (extrapolated at the measured rate)",
+   "unit": ""
+  },
+  "DECADES_PER_S_21_WORDS": {
+   "value": "tens of billions of",
+   "source": "10^floor(DECADES_PER_S_21) in words",
+   "unit": ""
+  },
+  "E_N1": {
+   "value": 1.4999999999999998,
+   "source": "start energy / (total mass x reach x g), 1 arm",
+   "unit": ""
+  },
+  "E_N34": {
+   "value": 0.7720588235294117,
+   "source": "same, 34 arms",
+   "unit": ""
+  },
+  "E_EQ6": {
+   "value": 0.8749999999999999,
+   "source": "same, 6 equal arms",
+   "unit": ""
+  },
+  "E_FIB6D": {
+   "value": 1.175,
+   "source": "same, Fibonacci 6, long arm at the pivot",
+   "unit": ""
+  },
+  "E_FIB6U": {
+   "value": 0.575,
+   "source": "same, Fibonacci 6, long arm at the tip",
+   "unit": ""
+  },
+  "N8_BEATS_2": {
+   "value": 41,
+   "source": "number of the 41 release angles where 8 arms split before 2 arms (sweep)",
+   "unit": ""
+  },
+  "MED_T_EQ9": {
+   "value": 3.2146875,
+   "source": "sweep.n9.stats.median",
+   "unit": "s"
+  },
+  "MED_T_FIB7U": {
+   "value": 3.32125,
+   "source": "fib.fib7u.stats.median",
+   "unit": "s"
+  },
+  "MED_T_FIB8U": {
+   "value": 2.55265625,
+   "source": "fib.fib8u.stats.median",
+   "unit": "s"
+  },
+  "PLATEAU_T": {
+   "value": 2.678515625,
+   "source": "median of sweep medians for n >= 13",
+   "unit": "s"
+  },
+  "PLATEAU_LO": {
+   "value": 2.598203125,
+   "source": "min of sweep medians for n >= 13",
+   "unit": "s"
+  },
+  "PLATEAU_HI": {
+   "value": 3.0108593750000003,
+   "source": "max of sweep medians for n >= 13",
+   "unit": "s"
+  },
+  "V1_PAIR_SPLIT_2": {
+   "value": 10.092916666666667,
+   "source": "validate.V1_ep05.pair_split_t",
+   "unit": "s"
+  },
+  "EP05_SPLIT": {
+   "value": 10.092668632640358,
+   "source": "EP05 RESULTS.json SPLIT_T",
+   "unit": "s"
+  },
+  "ENERGY_ERR_REL_MAX": {
+   "value": 8.496458037873737e-07,
+   "source": "fans.*.energy_err_rel",
+   "unit": ""
+  },
+  "FAN_DETERMINISTIC": {
+   "value": true,
+   "source": "fans.determinism.identical",
+   "unit": ""
+  },
+  "DT_DIFF_MAX": {
+   "value": 0.47429687499999984,
+   "source": "sweep.*.dt_abs_diff_max",
+   "unit": "s"
+  },
+  "DT_DIFF_MED_MAX": {
+   "value": 0.01415364583333334,
+   "source": "max |median(dt) - median(dt/2)|",
+   "unit": "s"
+  }
+ },
+ "checks": {
+  "validate": {
+   "V1_ep05": {
+    "pair_split_t": 10.092916666666667,
+    "ep05_fan_split_t": 10.092668632640358,
+    "note": "EP05: dp.c, dt 1/2400; ours: nchain.c, same dt, extreme pair"
+   },
+   "V2_modes": {
+    "n3": {
+     "omega_eig": [
+      2.4734838999008857,
+      5.810364489557097,
+      9.620631054947747
+     ],
+     "omega_sim": [
+      2.473988752272261,
+      5.809946601566365,
+      9.619103886810956
+     ],
+     "rel_err_max": 0.00020410578431310074,
+     "omega2_l_over_g": [
+      0.41577455678347897,
+      2.294280360279042,
+      6.289945082937478
+     ]
+    },
+    "n8": {
+     "omega_eig": [
+      2.5849125268859936,
+      5.954935576612703,
+      9.398544533913057,
+      12.93929343828664,
+      16.62772768570377,
+      20.546633988064862,
+      24.85285154431475,
+      29.952450473300726
+     ],
+     "omega_sim": [
+      2.5839438079288053,
+      5.955244353683941,
+      9.399193775497865,
+      12.937390387874546,
+      16.622848235505522,
+      20.53803361013321,
+      24.83806167955881,
+      29.92740996994746
+     ],
+     "rel_err_max": 0.0008360085054005201,
+     "omega2_l_over_g": [
+      0.1702796323051002,
+      0.9037017767993798,
+      2.251086629866131,
+      4.266700170287658,
+      7.045905402393466,
+      10.758516010180994,
+      15.74067864127798,
+      22.863131736889216
+     ]
+    }
+   },
+   "V3_dop853": {
+    "n3": {
+     "split_dop853": 6.635416666666667,
+     "split_rk4": 6.635078125000001,
+     "rk4_vs_dop853_1mm_until_s": 8.759166666666667
+    },
+    "n8": {
+     "split_dop853": 3.8600000000000003,
+     "split_rk4": 3.859713541666667,
+     "rk4_vs_dop853_1mm_until_s": 4.181666666666667
+    }
+   }
+  },
+  "determinism": {
+   "fan": "n3",
+   "sha_a": "2cd4ee6e6dc26d59567bd0bd8ebe7de058ca2f076c2c8476509b56b370cf752b",
+   "sha_b": "2cd4ee6e6dc26d59567bd0bd8ebe7de058ca2f076c2c8476509b56b370cf752b",
+   "identical": true
+  }
+ },
+ "stages": [
+  "fans",
+  "sweep",
+  "dial",
+  "fib",
+  "lyap",
+  "whip",
+  "burst",
+  "minifans",
+  "validate"
+ ]
+}
