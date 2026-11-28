@@ -39,6 +39,7 @@ arms? Does chaos win faster, and is there a limit? And what about Fibonacci arm 
 | 13 | 2.72 s | 3.01 s |
 | 21 | 2.72 s | 2.68 s |
 | 34 | 2.42 s | 2.60 s |
+| 55 (bonus, 1,000 chains) | 2.77 s (2.98 s at half the step) | 2.72 s (2.80 s at half the step) |
 
 * Past about 13 arms the medians stay at 2.6–3.0 s ("the speed limit"). We found no published curve of
   time to chaos against the number of arms; this is our result.
@@ -68,7 +69,7 @@ arms? Does chaos win faster, and is there a limit? And what about Fibonacci arm 
 pip install -r requirements.txt
 make all            # about 2 hours on a 10-core Apple M4 (clang with blocks; macOS)
 ```
-`run.py` stages resume from `results/stages/*.json`; set `GIT_COMMIT=<sha>` when running outside a git checkout. `pilot/` holds the
+`run.py` stages resume from `results/stages/*.json`; set `GIT_COMMIT=<sha>` when running outside a git checkout. The 55-arm bonus round is a separate stage (`python3 run.py bonus55`, ~28 min; log in `bonus55.log`), not part of `all`. `pilot/` holds the
 exploratory scripts used before the production run.
 
 ## Known limits
