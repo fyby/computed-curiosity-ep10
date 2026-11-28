@@ -156,7 +156,7 @@ def chain_of(spec):
 
 
 def run_fan(name, spec, out_ang=True, suffix=""):
-    lens, masses = chain_of(spec); n, P, T = spec["n"], spec["P"], spec["T"]; dt = dt_fan(lens); every = round(1 / (dt * FPS))
+    lens, masses = chain_of(spec); n, P, T = spec["n"], spec["P"], spec["T"]; dt = spec.get("dt") or dt_fan(lens); every = round(1 / (dt * FPS))
     s = np.zeros((P, 2 * n)); s[:, :n] = HERO_DEG * DEG
     s[:, n - 1] += np.arange(P) * (SPREAD * DEG / (P - 1))
     fi = CACHE / f"fan_{name}{suffix}.f64"; s.tofile(fi)
@@ -434,6 +434,13 @@ def stage_results():
     sw = {k: v for k, v in sw.items()}
     ph = {}
     ph["N_FAN"] = P(N_FAN, "fans.n2.P"); ph["N_FAN_34"] = P(fans["n34"]["P"], "fans.n34.P")
+    if (ST / "bonus55.json").exists():
+        b5 = load(ST / "bonus55.json")
+        if "fan_check" in b5:
+            ph["CHAOS_T_55"] = P(b5["fan"]["split_t"], "bonus55.fan.split_t", "s"); ph["CHAOS_T_55_CHECK"] = P(b5["fan_check"]["split_t"], "bonus55.fan_check.split_t (dt/2)", "s")
+            ph["N_FAN_55"] = P(b5["fan"]["P"], "bonus55.fan.P"); ph["MED_T_55"] = P(b5["sweep"]["stats"]["median"], "bonus55.sweep.stats.median", "s")
+            ph["Q25_T_55"] = P(b5["sweep"]["stats"]["q25"], "bonus55.sweep.stats.q25", "s"); ph["Q75_T_55"] = P(b5["sweep"]["stats"]["q75"], "bonus55.sweep.stats.q75", "s")
+            ph["MED_T_55_CHECK"] = P(b5["sweep"]["stats_check"]["median"], "bonus55.sweep.stats_check.median (dt/2)", "s")
     ph["SPREAD_DEG"] = P(SPREAD, "run.py SPREAD", "deg"); ph["RELEASE_DEG"] = P(HERO_DEG, "run.py HERO_DEG", "deg")
     ph["REACH_M"] = P(REACH, "run.py REACH", "m"); ph["SPLIT_CM"] = P(100 * SPLIT_M, "run.py SPLIT_M", "cm")
     for n in ROUNDS:
@@ -476,6 +483,12 @@ def stage_results():
     ph["WALL_MIN"] = P(sum(walls) / 60, "sum of 'stage ... done' times in run_all*.log", "min")
     chains = sum(f["P"] for k, f in fans.items() if isinstance(f, dict) and "P" in f) + sum(2 * 3 * 41 for n in SWEEP_N) + 2 * 41 * 13 * len(DIAL_N) + 2 * 41 * len(fib)
     ph["CHAINS_TOTAL"] = P(chains, "fans + 2 x pairs of sweep (3 runs), dial and fib", "")
+    if "CHAOS_T_55" in ph:
+        bw = [float(ln.split()[-1].rstrip("s")) for ln in (HERE / "bonus55.log").read_text().splitlines() if " done " in ln and ln.split()[1] == "stage"]
+        b5 = load(ST / "bonus55.json")
+        bc = 2 * 2 * 41 + b5["fan"]["P"] * 2
+        ph["BONUS_CHAINS"] = P(bc, "bonus55: 2 x 41 pairs (2 steps) + fan + dt/2 fan", ""); ph["BONUS_MIN"] = P(sum(bw) / 60, "stage bonus55 done time in bonus55.log", "min")
+        ph["CHAINS_TOTAL_ALL"] = P(chains + bc, "CHAINS_TOTAL + BONUS_CHAINS", ""); ph["WALL_MIN_ALL"] = P(sum(walls) / 60 + sum(bw) / 60, "WALL_MIN + BONUS_MIN", "min")
     mf = load(ST / "minifans.json")
     for k, nm in (("dial2", "ROW2"), ("dial21", "ROW21")):
         g = mf[k]["groups"]
@@ -535,7 +548,30 @@ def stage_results():
     dump(RES / "run_meta.json", meta); log("RESULTS.json written")
 
 
-STAGES = dict(validate=stage_validate, fans=stage_fans, sweep=stage_sweep, dial=stage_dial, fib=stage_fib, lyap=stage_lyap, whip=stage_whip, burst=stage_burst, minifans=stage_minifans, results=stage_results)
+# ------------------------------------------------------------------------------------------------ E9 bonus round: 55 arms (the next Fibonacci number)
+def stage_bonus55():
+    """added 28 Nov (picture round): one more round past 34 arms, a silent bonus beat in the film. 55 equal arms (3.6 cm each, same 2 m
+    reach): 41-start pairs as in E2 (dt 1/38400, check 1/76800), a fan of 1,000 chains at the fan step of the 34-arm round (1/19200 s,
+    film angles) and the same fan at half that step up to 3.2 s (split-time check)  -> results/stages/bonus55.json"""
+    out = load(ST / "bonus55.json") if (ST / "bonus55.json").exists() and not FORCE else {}
+    n = 55; lens, masses = equal(n)
+    if "sweep" not in out:
+        starts = [straight(n, a) for a in ANGLES]
+        r = pairs(lens, masses, starts, [last_arm(n, SPREAD)] * len(starts), 60, DT_PAIR)[:, I20]
+        rc = pairs(lens, masses, starts, [last_arm(n, SPREAD)] * len(starts), 60, DT_CHECK)[:, I20]
+        hero = int(np.where(ANGLES == HERO_DEG)[0][0])
+        out["sweep"] = dict(n=n, t=[float(x) for x in r], t_check=[float(x) for x in rc], hero=float(r[hero]), hero_check=float(rc[hero]),
+                            stats=stats(r), stats_check=stats(rc), dt_abs_diff_median=float(np.median(np.abs(r - rc))), dt_abs_diff_max=float(np.max(np.abs(r - rc))))
+        log("bonus55 sweep", out["sweep"]["stats"], "check", out["sweep"]["stats_check"]["median"]); dump(ST / "bonus55.json", out)
+    if "fan" not in out:
+        out["fan"] = run_fan("n55", dict(n=n, kind="equal", T=4.5, P=1000)); log("bonus55 fan split", out["fan"]["split_t"]); dump(ST / "bonus55.json", out)
+    if "fan_check" not in out:
+        c = run_fan("n55", dict(n=n, kind="equal", T=3.2, P=1000, dt=dt_fan(lens) / 2), out_ang=False, suffix="_dtcheck")
+        out["fan_check"] = dict(split_t=c["split_t"], dt=c["dt"], T=c["T"], seconds=c["seconds"])
+        log("bonus55 fan check split", c["split_t"]); dump(ST / "bonus55.json", out)
+
+
+STAGES = dict(validate=stage_validate, fans=stage_fans, sweep=stage_sweep, dial=stage_dial, fib=stage_fib, lyap=stage_lyap, whip=stage_whip, burst=stage_burst, minifans=stage_minifans, bonus55=stage_bonus55, results=stage_results)
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args or args == ["all"]:
