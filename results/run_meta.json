@@ -1,9 +1,9 @@
 {
- "commit": "6c05527d57959de2dae66c1afdc3a95be2c2a7df",
+ "commit": "0b5d3292a1adfcc6a1e6a4ff6eb26b1bd74642da",
  "machine": "macOS-27.2-arm64-arm-64bit-Mach-O",
  "cpu": "Apple M4",
  "python": "3.14.3",
- "numpy": "2.5.4",
+ "numpy": "2.4.3",
  "g": 9.81,
  "reach_m": 2.0,
  "hero_deg": 120.0,
@@ -103,6 +103,6 @@
   }
  },
  "nchain_c_sha256": "99906ea5425fcc722b3c53e320dac533068d3289a091480432e6d9d47538e774",
- "run_py_sha256": "5008d0044a6aacff674bab8cd18ccd0a852e80f27b9db03bd4c0aff2218493a8",
- "finished": "2026-11-27T21:53:32"
+ "run_py_sha256": "d413f95dcfcc01d4d6930bbee5cb02f26870bab520e0ce56a866baef2f70887f",
+ "finished": "2026-11-28T04:55:42"
 }

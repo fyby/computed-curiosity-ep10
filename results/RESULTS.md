@@ -4,6 +4,13 @@
 |---|---|---|---|
 | N_FAN | 10000 |  | fans.n2.P |
 | N_FAN_34 | 2000 |  | fans.n34.P |
+| CHAOS_T_55 | 2.766 | s | bonus55.fan.split_t |
+| CHAOS_T_55_CHECK | 2.982 | s | bonus55.fan_check.split_t (dt/2) |
+| N_FAN_55 | 1000 |  | bonus55.fan.P |
+| MED_T_55 | 2.715 | s | bonus55.sweep.stats.median |
+| Q25_T_55 | 2.424 | s | bonus55.sweep.stats.q25 |
+| Q75_T_55 | 3.206 | s | bonus55.sweep.stats.q75 |
+| MED_T_55_CHECK | 2.8 | s | bonus55.sweep.stats_check.median (dt/2) |
 | SPREAD_DEG | 0.0001 | deg | run.py SPREAD |
 | RELEASE_DEG | 120 | deg | run.py HERO_DEG |
 | REACH_M | 2 | m | run.py REACH |
@@ -124,6 +131,10 @@
 | ONSET_MIN_BIG | 2.13 | s | min burst onset (10x growth), n >= 13, all deltas |
 | WALL_MIN | 105.2 | min | sum of 'stage ... done' times in run_all*.log |
 | CHAINS_TOTAL | 115858 |  | fans + 2 x pairs of sweep (3 runs), dial and fib |
+| BONUS_CHAINS | 2164 |  | bonus55: 2 x 41 pairs (2 steps) + fan + dt/2 fan |
+| BONUS_MIN | 28 | min | stage bonus55 done time in bonus55.log |
+| CHAINS_TOTAL_ALL | 118022 |  | CHAINS_TOTAL + BONUS_CHAINS |
+| WALL_MIN_ALL | 133.2 | min | WALL_MIN + BONUS_MIN |
 | ROW2_T01 | 5.423 | s | minifans.dial2.groups[0].split_t (hero start, spread 0.1 deg) |
 | ROW21_T01 | 2.405 | s | minifans.dial21.groups[0].split_t (hero start, spread 0.1 deg) |
 | ROW2_T10 | 17.95 | s | minifans.dial2 group delta 1e-10 deg split_t (hero start) |

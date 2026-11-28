@@ -1,6 +1,6 @@
 {
  "episode": "ep10-more-arms",
- "generated": "2026-11-27T21:53:32",
+ "generated": "2026-11-28T04:55:42",
  "placeholders": {
   "N_FAN": {
    "value": 10000,
@@ -11,6 +11,41 @@
    "value": 2000,
    "source": "fans.n34.P",
    "unit": ""
+  },
+  "CHAOS_T_55": {
+   "value": 2.7658333333333336,
+   "source": "bonus55.fan.split_t",
+   "unit": "s"
+  },
+  "CHAOS_T_55_CHECK": {
+   "value": 2.981588541666667,
+   "source": "bonus55.fan_check.split_t (dt/2)",
+   "unit": "s"
+  },
+  "N_FAN_55": {
+   "value": 1000,
+   "source": "bonus55.fan.P",
+   "unit": ""
+  },
+  "MED_T_55": {
+   "value": 2.7152083333333334,
+   "source": "bonus55.sweep.stats.median",
+   "unit": "s"
+  },
+  "Q25_T_55": {
+   "value": 2.424296875,
+   "source": "bonus55.sweep.stats.q25",
+   "unit": "s"
+  },
+  "Q75_T_55": {
+   "value": 3.2062239583333336,
+   "source": "bonus55.sweep.stats.q75",
+   "unit": "s"
+  },
+  "MED_T_55_CHECK": {
+   "value": 2.7997135416666667,
+   "source": "bonus55.sweep.stats_check.median (dt/2)",
+   "unit": "s"
   },
   "SPREAD_DEG": {
    "value": 0.0001,
@@ -611,6 +646,26 @@
    "value": 115858,
    "source": "fans + 2 x pairs of sweep (3 runs), dial and fib",
    "unit": ""
+  },
+  "BONUS_CHAINS": {
+   "value": 2164,
+   "source": "bonus55: 2 x 41 pairs (2 steps) + fan + dt/2 fan",
+   "unit": ""
+  },
+  "BONUS_MIN": {
+   "value": 28.0,
+   "source": "stage bonus55 done time in bonus55.log",
+   "unit": "min"
+  },
+  "CHAINS_TOTAL_ALL": {
+   "value": 118022,
+   "source": "CHAINS_TOTAL + BONUS_CHAINS",
+   "unit": ""
+  },
+  "WALL_MIN_ALL": {
+   "value": 133.23333333333335,
+   "source": "WALL_MIN + BONUS_MIN",
+   "unit": "min"
   },
   "ROW2_T01": {
    "value": 5.42265625,
