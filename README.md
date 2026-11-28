@@ -69,7 +69,7 @@ arms? Does chaos win faster, and is there a limit? And what about Fibonacci arm 
 pip install -r requirements.txt
 make all            # about 2 hours on a 10-core Apple M4 (clang with blocks; macOS)
 ```
-`run.py` stages resume from `results/stages/*.json`; set `GIT_COMMIT=<sha>` when running outside a git checkout. The 55-arm bonus round is a separate stage (`python3 run.py bonus55`, ~28 min; log in `bonus55.log`); `all` runs it before `results`. `pilot/` holds the
+`run.py` stages resume from `results/stages/*.json`; set `GIT_COMMIT=<sha>` when running outside a git checkout. The 55-arm bonus round is a separate stage (`python3 run.py bonus55`, ~28 min; log in `bonus55.log`); `all` runs it before `results`. `python3 run.py roundcheck` re-runs each round's extreme pair (8/13/21/34 arms) at the fan step and half of it (results/stages/roundcheck.json; largest change 0.17 s, 21 arms). `pilot/` holds the
 exploratory scripts used before the production run.
 
 ## Known limits
