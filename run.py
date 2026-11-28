@@ -483,6 +483,11 @@ def stage_results():
     ph["WALL_MIN"] = P(sum(walls) / 60, "sum of 'stage ... done' times in run_all*.log", "min")
     chains = sum(f["P"] for k, f in fans.items() if isinstance(f, dict) and "P" in f) + sum(2 * 3 * 41 for n in SWEEP_N) + 2 * 41 * 13 * len(DIAL_N) + 2 * 41 * len(fib)
     ph["CHAINS_TOTAL"] = P(chains, "fans + 2 x pairs of sweep (3 runs), dial and fib", "")
+    if (ST / "roundcheck.json").exists():
+        rc = load(ST / "roundcheck.json")
+        for k, v in rc.items():
+            ph[f"PAIR_T_{v['n']}"] = P(v["pair_t"], f"roundcheck.{k}.pair_t", "s"); ph[f"PAIR_T_{v['n']}_HALF"] = P(v["pair_t_half"], f"roundcheck.{k}.pair_t_half", "s")
+        ph["PAIR_DT_DIFF_MAX"] = P(max(v["diff"] for v in rc.values()), "max |pair_t - pair_t_half|, n = 8, 13, 21, 34", "s")
     if "CHAOS_T_55" in ph:
         bw = [float(ln.split()[-1].rstrip("s")) for ln in (HERE / "bonus55.log").read_text().splitlines() if " done " in ln and ln.split()[1] == "stage"]
         b5 = load(ST / "bonus55.json")
@@ -571,7 +576,19 @@ def stage_bonus55():
         log("bonus55 fan check split", c["split_t"]); dump(ST / "bonus55.json", out)
 
 
-STAGES = dict(validate=stage_validate, fans=stage_fans, sweep=stage_sweep, dial=stage_dial, fib=stage_fib, lyap=stage_lyap, whip=stage_whip, burst=stage_burst, minifans=stage_minifans, bonus55=stage_bonus55, results=stage_results)
+# ------------------------------------------------------------------------------------------------ E10 step check of the round fans' extreme pair
+def stage_roundcheck():
+    """added 29 Nov: the on-screen round times are single-start fan splits (one 120° start). Step-size check on each round's extreme
+    pair (chain 0 vs the chain 0.0001° away on the lowest arm) at the fan step and at half of it  -> results/stages/roundcheck.json"""
+    out = {}
+    for n in (8, 13, 21, 34):
+        lens, masses = equal(n); dt = dt_fan(lens); st = [straight(n, HERO_DEG)]; pe = [last_arm(n, SPREAD)]
+        a = float(pairs(lens, masses, st, pe, 10, dt)[0, I20]); b = float(pairs(lens, masses, st, pe, 10, dt / 2)[0, I20])
+        out[f"n{n}"] = dict(n=n, dt=dt, pair_t=a, pair_t_half=b, diff=abs(a - b)); log("roundcheck", n, a, b)
+    dump(ST / "roundcheck.json", out)
+
+
+STAGES = dict(validate=stage_validate, fans=stage_fans, sweep=stage_sweep, dial=stage_dial, fib=stage_fib, lyap=stage_lyap, whip=stage_whip, burst=stage_burst, minifans=stage_minifans, bonus55=stage_bonus55, roundcheck=stage_roundcheck, results=stage_results)
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args or args == ["all"]:

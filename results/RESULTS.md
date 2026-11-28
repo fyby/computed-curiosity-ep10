@@ -131,6 +131,15 @@
 | ONSET_MIN_BIG | 2.13 | s | min burst onset (10x growth), n >= 13, all deltas |
 | WALL_MIN | 105.2 | min | sum of 'stage ... done' times in run_all*.log |
 | CHAINS_TOTAL | 115858 |  | fans + 2 x pairs of sweep (3 runs), dial and fib |
+| PAIR_T_8 | 3.86 | s | roundcheck.n8.pair_t |
+| PAIR_T_8_HALF | 3.86 | s | roundcheck.n8.pair_t_half |
+| PAIR_T_13 | 2.721 | s | roundcheck.n13.pair_t |
+| PAIR_T_13_HALF | 2.721 | s | roundcheck.n13.pair_t_half |
+| PAIR_T_21 | 2.911 | s | roundcheck.n21.pair_t |
+| PAIR_T_21_HALF | 3.079 | s | roundcheck.n21.pair_t_half |
+| PAIR_T_34 | 2.657 | s | roundcheck.n34.pair_t |
+| PAIR_T_34_HALF | 2.717 | s | roundcheck.n34.pair_t_half |
+| PAIR_DT_DIFF_MAX | 0.1677 | s | max |pair_t - pair_t_half|, n = 8, 13, 21, 34 |
 | BONUS_CHAINS | 2164 |  | bonus55: 2 x 41 pairs (2 steps) + fan + dt/2 fan |
 | BONUS_MIN | 28 | min | stage bonus55 done time in bonus55.log |
 | CHAINS_TOTAL_ALL | 118022 |  | CHAINS_TOTAL + BONUS_CHAINS |
